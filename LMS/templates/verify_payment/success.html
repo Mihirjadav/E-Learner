@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Success{% endblock title %}
+{% load course_tags %}
+
+{% block content %}
+{% load static %}
+
+<body class="bg-white woocommerce-order-received">
+
+    <!-- SHOP ORDER COMPLETED
+    ================================================== -->
+    <div class="container py-8 py-lg-11">
+        <div class="row">
+            <div class="col-xl-8 mx-xl-auto">
+                <header class="entry-header">
+                    <h1 class="entry-title">Order received</h1>
+                </header>
+
+                <div class="entry-content">
+                    <div class="woocommerce">
+                        <div class="woocommerce-order">
+                            <p class="woocommerce-notice woocommerce-notice--success woocommerce-thankyou-order-received">Thank you. Your order has been received.</p>
+
+                            <ul class="woocommerce-order-overview woocommerce-thankyou-order-details order_details">
+                                <li class="woocommerce-order-overview__payment-method method">
+                                    student name:
+                                    <strong>{{payment.user.first_name}} {{payment.user.last_name}}</strong>
+                                </li>
+                                <li class="woocommerce-order-overview__payment-method method">
+                                    Order ID:
+                                    <strong>{{payment.order_id}}</strong>
+                                </li>
+                                <br>
+                                <li class="woocommerce-order-overview__payment-method method">
+                                    Date:
+                                    <strong>{{payment.date}}</strong>
+                                </li>
+                            
+                                <li class="woocommerce-order-overview__payment-method method">
+                                    Payment method:
+                                    <strong>Check Payments</strong>
+                                </li>
+                                
+                            </ul>
+
+                            <section class="woocommerce-order-details">
+                                <h2 class="woocommerce-order-details__title">Order details</h2>
+                                <table class="woocommerce-table woocommerce-table--order-details shop_table order_details">
+                                    <thead>
+                                        <tr>
+                                            <th class="woocommerce-table__product-name product-name">Course</th>
+                                            <th class="woocommerce-table__product-table product-total">Total</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr class="woocommerce-table__line-item order_item">
+                                            <td class="woocommerce-table__product-name product-name">
+                                               
+                                                <strong class="product-quantity">{{payment.course.title}}</strong>
+                                            </td>
+
+                                            <td class="woocommerce-table__product-total product-total">
+                                                <span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol">₹</span>{{payment.course.price}}</span>
+                                            </td>
+                                        </tr>
+
+                                    <tfoot>
+                                        <tr>
+                                            <th scope="row">Discount:</th>
+                                            <td><span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol"></span>{{payment.course.discount}}%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Payment method:</th>
+                                            <td>Onlilne payments</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Total:</th>
+                                            <td><span class="woocommerce-Price-amount amount"><span class="woocommerce-Price-currencySymbol"></span>₹ {% discount_calculation payment.course.price payment.course.discount %}</span></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+                            
+                            <a class="btn btn-primary btn-block mb-3" href="{% url 'my_course' %}">MY COURSE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+{% endblock content %}

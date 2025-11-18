@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fail{% endblock title %}
+{% load course_tags %}
+
+{% block content %}
+{% load static %}
+
+    <!-- SHOP ORDER COMPLETED
+    ================================================== -->
+    <div class="container py-8 py-lg-11">
+        <div class="row">
+            <div class="col-xl-8 mx-xl-auto">
+                <center><i class="fa fa-close text-center" aria-hidden="true" style="font-size:100px;color:red;"></i></center>
+                <center><h1 class="entry-title">Order Payment Failed!</h1></center>
+
+                <div class="entry-content">
+                    <div class="woocommerce">
+                        <div class="woocommerce-order">
+                            <center><p class="woocommerce-notice woocommerce-notice--success woocommerce-thankyou-order-received">Please try again,Your order has not been received</p></center>
+
+                            <center><a class="btn btn-primary"  href="{% url 'home' %}">Go to Home</a></center>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock content %}
+
+
+
+
+
+
+
+

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock title %}
+{% load static %}
+
+{% block content %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<link rel="stylesheet" type="text/css" href="{% static 'profile/style.css' %}" />
+<script src="{% static 'profile/script.js' %}"></script>
+
+<!-- PAGE TITLE
+================================================== -->
+<header class="py-8 py-md-8" style="background-image: none;">
+    <div class="container text-center py-xl-2">
+        <h1 class="display-4 fw-semi-bold mb-0">Profile</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-scroll justify-content-center">
+                <li class="breadcrumb-item">
+                    <a class="text-gray-800" href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+                <li class="breadcrumb-item text-gray-800 active" aria-current="page">
+                    <a class="text-gray-800" href="{% url 'profile' %}">
+                        Profile Update
+                    </a>
+                </li>
+            </ol>
+        </nav>
+    </div>
+    <img class="d-none img-fluid" src="...html" alt="...">
+</header>
+
+<!-- Message Display -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10">
+            {% include "components/msg.html" %}
+        </div>
+    </div>
+</div>
+
+<!-- Profile Form -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" action="{% url 'profile_update' %}" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Profile Picture -->
+                        <div class="text-center mb-4">
+                            <div class="position-relative d-inline-block">
+                                <img src="{% if user.profile.image %}{{ user.profile.image.url }}{% else %}{% static 'assets/img/avatar.png' %}{% endif %}" 
+                                     class="rounded-circle profile-picture" 
+                                     alt="Profile Picture"
+                                     style="width: 150px; height: 150px; object-fit: cover;">
+                                <label for="id_image" class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle p-2 cursor-pointer">
+                                    <i class="fas fa-camera"></i>
+                                </label>
+                                <input type="file" id="id_image" name="image" class="d-none" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <!-- Personal Information -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" placeholder="Enter First Name" name="first_name" value="{{user.first_name}}" required>
+                                    <div class="invalid-feedback">
+                                        Please enter your first name.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" placeholder="Enter Last Name" name="last_name" value="{{user.last_name}}" required>
+                                    <div class="invalid-feedback">
+                                        Please enter your last name.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Email address</label>
+                                    <input type="email" class="form-control" placeholder="Enter Email" name="email" value="{{user.email}}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" placeholder="Enter Username" name="username" value="{{user.username}}" readonly>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" placeholder="Enter Phone Number" name="phone" value="{{user.profile.phone|default:''}}">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" class="form-control" placeholder="Enter Location" name="location" value="{{user.profile.location|default:''}}">
+                                </div>
+                            </div>
+
+                            <!-- Bio -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label">Bio</label>
+                                    <textarea class="form-control" placeholder="Tell us about yourself" name="bio" rows="3">{{user.profile.bio|default:''}}</textarea>
+                                </div>
+                            </div>
+
+                            <!-- Password Change -->
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" class="form-control" placeholder="Fill Only If You Want To Change Password" name="password">
+                                    <small class="text-muted">Leave blank to keep current password</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary px-5">Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Form Validation Script -->
+<script>
+(function () {
+    'use strict'
+    var forms = document.querySelectorAll('.needs-validation')
+    Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+        }, false)
+    })
+})()
+
+// Profile Picture Preview
+document.getElementById('id_image').addEventListener('change', function(e) {
+    if (e.target.files && e.target.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.querySelector('.profile-picture').src = e.target.result;
+        }
+        reader.readAsDataURL(e.target.files[0]);
+    }
+});
+</script>
+
+{% endblock content %}
+
